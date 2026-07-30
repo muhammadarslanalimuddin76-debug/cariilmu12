@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cari Ilmu - Pusat Pengetahuan Dunia</title>
+    <!-- Tailwind CSS untuk Styling Modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .hero-bg {
+            background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="resetPage()">
+                <div class="bg-indigo-600 p-2 rounded-xl text-white">
+                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+                </div>
+                <span class="font-extrabold text-xl tracking-tight text-white">Cari<span class="text-indigo-400">Ilmu</span></span>
+            </div>
+            <div class="text-xs text-slate-400 border border-slate-700 px-3 py-1 rounded-full bg-slate-800">
+                <i class="fa-solid fa-globe text-indigo-400 mr-1"></i> Terhubung ke Ensiklopedia Dunia
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="hero-bg py-16 px-4 text-center border-b border-slate-800">
+            <div class="max-w-3xl mx-auto">
+                <span class="inline-block px-3 py-1 text-xs font-semibold text-indigo-300 bg-indigo-950/80 border border-indigo-800 rounded-full mb-4">
+                    Pusat Informasi & Pengetahuan
+                </span>
+                <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
+                    Jelajahi Semua Ilmu di Dunia
+                </h1>
+                <p class="text-slate-400 text-base sm:text-lg mb-8">
+                    Cari konsep sains, peristiwa sejarah, teknologi mutakhir, filsafat, hingga seni dalam satu tempat.
+                </p>
+
+                <!-- Search Box -->
+                <form id="searchForm" class="relative max-w-2xl mx-auto">
+                    <div class="relative flex items-center">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 text-slate-400 text-lg"></i>
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            placeholder="Ketik topik ilmu apa saja (misal: 'Kuantum', 'Sejarah Renaisans', 'AI')..." 
+                            class="w-full py-4 pl-12 pr-32 bg-slate-800/90 border border-slate-700 rounded-2xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm sm:text-base shadow-xl"
+                            required
+                        >
+                        <button 
+                            type="submit" 
+                            class="absolute right-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-5 py-2.5 rounded-xl transition duration-200 text-sm flex items-center gap-2"
+                        >
+                            <span>Cari</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Kategori Cepat -->
+                <div class="flex flex-wrap justify-center gap-2 mt-6 text-xs text-slate-300">
+                    <span class="text-slate-500 self-center">Topik Populer:</span>
+                    <button onclick="quickSearch('Sains')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg border border-slate-700 transition">🧪 Sains</button>
+                    <button onclick="quickSearch('Kecerdasan Buatan')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg border border-slate-700 transition">🤖 AI & Teknologi</button>
+                    <button onclick="quickSearch('Filsafat')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg border border-slate-700 transition">🧠 Filsafat</button>
+                    <button onclick="quickSearch('Sejarah Dunia')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg border border-slate-700 transition">📜 Sejarah</button>
+                    <button onclick="quickSearch('Astronomi')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg border border-slate-700 transition">🌌 Astronomi</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Results Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Loading Indicator -->
+            <div id="loading" class="hidden text-center py-12">
+                <div class="inline-block animate-spin rounded-full h-10 w-10 border-4 border-indigo-500 border-t-transparent mb-4"></div>
+                <p class="text-slate-400">Mencari referensi ilmu di seluruh perpustakaan dunia...</p>
+            </div>
+
+            <!-- Initial State / Default Welcome -->
+            <div id="welcomeState" class="text-center py-12 border border-dashed border-slate-800 rounded-2xl bg-slate-900/50">
+                <i class="fa-solid fa-book-open-reader text-5xl text-indigo-500/40 mb-4"></i>
+                <h2 class="text-xl font-bold text-slate-300 mb-2">Siap untuk Mempelajari Hal Baru?</h2>
+                <p class="text-slate-500 max-w-md mx-auto text-sm">
+                    Gunakan kolom pencarian di atas atau pilih salah satu topik populer untuk mulai menjelajahi pengetahuan.
+                </p>
+            </div>
+
+            <!-- Result Count Header -->
+            <div id="resultHeader" class="hidden justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-indigo-400"></i> Hasil Pencarian
+                </h2>
+                <span id="resultQuery" class="text-sm text-slate-400"></span>
+            </div>
+
+            <!-- Results Grid -->
+            <div id="resultsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Data artikel akan disuntikkan di sini via JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-6 text-center text-xs text-slate-500">
+        <p>© 2026 Cari Ilmu — Platform Pencari Pengetahuan Terbuka.</p>
+    </footer>
+
+    <!-- JavaScript logic -->
+    <script>
+        const searchForm = document.getElementById('searchForm');
+        const searchInput = document.getElementById('searchInput');
+        const loading = document.getElementById('loading');
+        const welcomeState = document.getElementById('welcomeState');
+        const resultHeader = document.getElementById('resultHeader');
+        const resultQuery = document.getElementById('resultQuery');
+        const resultsGrid = document.getElementById('resultsGrid');
+
+        // Event listener saat form dikirim
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const query = searchInput.value.trim();
+            if (query) {
+                performSearch(query);
+            }
+        });
+
+        // Pencarian Cepat via Tombol Kategori
+        function quickSearch(keyword) {
+            searchInput.value = keyword;
+            performSearch(keyword);
+        }
+
+        // Fungsi Reset Halaman
+        function resetPage() {
+            searchInput.value = '';
+            resultsGrid.innerHTML = '';
+            resultHeader.classList.add('hidden');
+            welcomeState.classList.remove('hidden');
+        }
+
+        // Fungsi Utama Mencari Data via Wikipedia API
+        async function performSearch(query) {
+            // Setup UI State
+            welcomeState.classList.add('hidden');
+            resultsGrid.innerHTML = '';
+            resultHeader.classList.add('hidden');
+            loading.classList.remove('hidden');
+
+            try {
+                // Endpoint API Wikipedia Bahasa Indonesia
+                const endpoint = `https://id.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&utf8=&format=json&origin=*&srlimit=9`;
+                
+                const response = await fetch(endpoint);
+                const data = await response.json();
+
+                loading.classList.add('hidden');
+
+                if (data.query && data.query.search.length > 0) {
+                    resultHeader.classList.remove('hidden');
+                    resultHeader.classList.add('flex');
+                    resultQuery.textContent = `Menampilkan hasil untuk: "${query}"`;
+                    
+                    // Render Cards
+                    data.query.search.forEach(item => {
+                        const card = createCard(item);
+                        resultsGrid.appendChild(card);
+                    });
+                } else {
+                    resultsGrid.innerHTML = `
+                        <div class="col-span-full text-center py-12">
+                            <i class="fa-solid fa-circle-exclamation text-4xl text-amber-500 mb-3"></i>
+                            <p class="text-slate-300 font-semibold">Tidak ditemukan hasil untuk "${query}"</p>
+                            <p class="text-slate-500 text-sm mt-1">Coba gunakan kata kunci lain yang lebih umum.</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                loading.classList.add('hidden');
+                resultsGrid.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-rose-400">
+                        <i class="fa-solid fa-triangle-exclamation text-4xl mb-3"></i>
+                        <p>Terjadi kesalahan saat mengambil data. Pastikan koneksi internet Anda aktif.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Fungsi Membuat Komponen Kartu Artikel
+        function createCard(item) {
+            const card = document.createElement('div');
+            card.className = 'bg-slate-800/60 border border-slate-700/60 rounded-2xl p-6 hover:border-indigo-500/50 transition duration-300 flex flex-col justify-between hover:shadow-lg hover:shadow-indigo-500/5';
+
+            // Membersihkan tag HTML dari snippet Wikipedia
+            const cleanSnippet = item.snippet.replace(/<\/?[^>]+(>|$)/g, "");
+            const pageUrl = `https://id.wikipedia.org/wiki/${encodeURIComponent(item.title)}`;
+
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-indigo-950 text-indigo-400 text-[10px] font-bold px-2 py-0.5 rounded border border-indigo-800">
+                            ILMU
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 line-clamp-2 hover:text-indigo-400 transition">
+                        ${item.title}
+                    </h3>
+                    <p class="text-slate-400 text-sm line-clamp-4 leading-relaxed mb-6">
+                        ${cleanSnippet}...
+                    </p>
+                </div>
+                <a 
+                    href="${pageUrl}" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    class="inline-flex items-center justify-between w-full pt-4 border-t border-slate-700/50 text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition group"
+                >
+                    <span>Pelajari Selengkapnya</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                </a>
+            `;
+
+            return card;
+        }
+    </script>
+</body>
+</html>
